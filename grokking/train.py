@@ -88,7 +88,7 @@ def train(cfg: Config, verbose=True):
             model.train()
         if step == cfg.steps:
             break
-        # Loss in float64, as in Nanda et al.'s code: in float32 the loss underflows once train
+        # Loss in float64: in float32 the loss underflows once train
         # loss reaches ~1e-7, which causes periodic loss spikes ("slingshots") that slow grokking.
         loss = F.cross_entropy(model(xtr).double(), ytr)
         opt.zero_grad(set_to_none=True)
