@@ -51,7 +51,7 @@ All `113 x 113 = 12769` pairs `(a, b)` are encoded as the token sequence `[a, b,
 | | |
 |---|---|
 | Model | 1-layer transformer, d_model 128, 4 heads, MLP 512 (ReLU), no LayerNorm, learned positional embeddings, token embeddings initialized with std 1/sqrt(d_model), 227k parameters (227,200). Attention is `nn.MultiheadAttention` with its default initialization and biases, so the model is not an exact copy of Nanda et al.'s |
-| Loss | cross-entropy computed in float64 (as in Nanda et al.'s code; avoids float32 loss spikes near zero loss) |
+| Loss | cross-entropy computed in float64 (avoids float32 loss spikes near zero loss) |
 | Optimizer | AdamW, lr 1e-3, betas (0.9, 0.98), weight decay 1.0, 10-step linear warmup |
 | Training | full batch, up to 20,000 steps, eval every 100 steps |
 | Data | p = 113, 30% train / 35% val / 35% test (3,831 / 4,469 / 4,469 pairs). With f = 0.2: 2,554 / 5,107 / 5,108. With f = 0.5: 6,384 / 3,192 / 3,193 |
