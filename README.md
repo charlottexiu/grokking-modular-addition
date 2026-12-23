@@ -16,7 +16,7 @@ Deep Learning Project 3 (Fall 2026).
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins the versions used to check the code and draw the figures (Python 3.13). 
+`requirements.txt` pins the versions used to check the code and draw the figures (Python 3.13). The 19 training runs used the PyTorch version preinstalled on Colab, which was not recorded.
 
 ## Reproducing the results
 
